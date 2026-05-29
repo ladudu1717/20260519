@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>苔息 Gent Moss</title>
+<meta name="description" content="苔息 Gent Moss — 像苔藓一样，温柔地覆盖时间。不追逐阳光，也能活得很好。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  /* ===== 品牌设计 Tokens（取自视觉风格指南） ===== */
+  :root {
+    --moss:        #7A8B6F;  /* 苔藓绿 主色 */
+    --misty-sage:  #A9B5A0;  /* 雾灰绿 */
+    --mist:        #EDEBE4;  /* 晨雾白 主背景 */
+    --stone:       #C8C3B6;  /* 湿润石灰 */
+    --deep-moss:   #3F4A39;  /* 深苔墨 正文字色 */
+    --dew:         #D8C9A3;  /* 晨露微光 点缀 */
+    --water:       #9CB0AE;  /* 浅水青 */
+
+    --serif-cn: "Noto Serif SC", serif;
+    --serif-en: "Cormorant Garamond", "Noto Serif SC", serif;
+    --sans-cn:  "Noto Sans SC", system-ui, sans-serif;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* 柔和缓动，无弹跳 */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans-cn);
+    color: var(--deep-moss);
+    background: var(--mist);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ===== 雾感背景：多层低饱和径向渐变，制造"隔着一层雾"的呼吸感 ===== */
+  .scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(120% 80% at 20% 15%, rgba(169,181,160,0.55) 0%, rgba(169,181,160,0) 55%),
+      radial-gradient(100% 70% at 85% 90%, rgba(156,176,174,0.45) 0%, rgba(156,176,174,0) 50%),
+      radial-gradient(90% 60% at 70% 25%, rgba(216,201,163,0.28) 0%, rgba(216,201,163,0) 60%),
+      var(--mist);
+  }
+
+  /* 缓慢漂浮的雾团，时长很长，几乎察觉不到，只留呼吸感 */
+  .mist-layer {
+    position: absolute;
+    inset: -10%;
+    background:
+      radial-gradient(40% 40% at 30% 40%, rgba(237,235,228,0.7) 0%, rgba(237,235,228,0) 70%),
+      radial-gradient(45% 45% at 75% 60%, rgba(237,235,228,0.6) 0%, rgba(237,235,228,0) 70%);
+    pointer-events: none;
+    animation: drift 38s var(--ease) infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to   { transform: translate3d(3%, 2%, 0) scale(1.08); }
+  }
+
+  /* ===== 顶部细字标 ===== */
+  header {
+    position: relative;
+    z-index: 2;
+    padding: 2.4rem clamp(1.5rem, 5vw, 4rem) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .brand-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+  .brand-cn {
+    font-family: var(--serif-cn);
+    font-weight: 500;
+    font-size: 1.5rem;
+    letter-spacing: 0.28em;
+    color: var(--deep-moss);
+  }
+  .brand-en {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    color: var(--moss);
+  }
+  nav {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    color: var(--moss);
+    font-weight: 300;
+  }
+  nav a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.6s var(--ease);
+  }
+  nav a:hover { opacity: 1; }
+  @media (max-width: 640px) { nav { display: none; } }
+
+  /* ===== Hero 主视觉 ===== */
+  .hero {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem clamp(1.5rem, 5vw, 4rem) 4rem;
+    max-width: 60rem;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--moss);
+    font-weight: 300;
+    margin-bottom: 2.2rem;
+  }
+
+  .manifesto {
+    font-family: var(--serif-cn);
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 3.7rem);
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: var(--deep-moss);
+  }
+  .manifesto .soft { color: var(--moss); }
+
+  .manifesto-en {
+    margin-top: 2rem;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+    letter-spacing: 0.04em;
+    color: var(--moss);
+    line-height: 1.6;
+  }
+
+  .cta-row {
+    margin-top: 3.4rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.95rem 2.4rem;
+    border: 1px solid var(--moss);
+    border-radius: 100px;
+    color: var(--deep-moss);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.16em;
+    transition: background 0.7s var(--ease), color 0.7s var(--ease);
+  }
+  .btn:hover { background: var(--moss); color: var(--mist); }
+  .link-soft {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: var(--moss);
+    text-decoration: none;
+    opacity: 0.8;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.6s var(--ease);
+  }
+  .link-soft:hover { border-color: var(--moss); }
+
+  /* ===== 滚动提示 ===== */
+  .scroll-hint {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-bottom: 2.2rem;
+    color: var(--moss);
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+  }
+  .scroll-hint span {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 1.1rem;
+    animation: breathe 3.6s var(--ease) infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50%      { transform: translateY(6px); opacity: 1; }
+  }
+
+  /* ===== 第二屏：品牌承诺，留白延续 ===== */
+  .promise {
+    background: var(--mist);
+    padding: clamp(5rem, 14vw, 11rem) clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    justify-content: center;
+  }
+  .promise-inner { max-width: 46rem; }
+  .promise-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 1.8rem;
+  }
+  .promise-text {
+    font-family: var(--serif-cn);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+    line-height: 1.9;
+    color: var(--deep-moss);
+  }
+  .promise-text em {
+    font-style: normal;
+    color: var(--moss);
+  }
+
+  footer {
+    background: var(--deep-moss);
+    color: var(--stone);
+    padding: 3.4rem clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    font-weight: 300;
+  }
+  footer .f-brand {
+    font-family: var(--serif-cn);
+    font-size: 1.2rem;
+    letter-spacing: 0.28em;
+    color: var(--mist);
+  }
+
+  /* ===== 入场动画：淡入 + 轻微上移，慢而克制 ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise 1.4s var(--ease) forwards;
+  }
+  .d1 { animation-delay: 0.2s; }
+  .d2 { animation-delay: 0.55s; }
+  .d3 { animation-delay: 0.95s; }
+  .d4 { animation-delay: 1.35s; }
+  .d5 { animation-delay: 1.75s; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 尊重用户的"减少动态效果"偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none; opacity: 1; transform: none; }
+    .mist-layer, .scroll-hint span { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+  <section class="scene">
+    <div class="mist-layer"></div>
+
+    <header>
+      <div class="brand-mark reveal d1">
+        <span class="brand-cn">苔息</span>
+        <span class="brand-en">gent moss</span>
+      </div>
+      <nav class="reveal d1">
+        <a href="#promise">关于</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <p class="eyebrow reveal d2">A PLACE TO SLOW DOWN</p>
+      <h1 class="manifesto reveal d3">
+        像苔藓一样，<br />
+        温柔地<span class="soft">覆盖</span>时间。<br />
+        不追逐阳光，<span class="soft">也能活得很好。</span>
+      </h1>
+      <p class="manifesto-en reveal d4">
+        Grow gently, like moss.<br />
+        You don't need the sun to thrive.
+      </p>
+      <div class="cta-row reveal d5">
+        <a href="#promise" class="btn">慢慢看看</a>
+        <a href="#promise" class="link-soft">这是一块苔藓地 →</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint reveal d5">
+      慢一点
+      <span>↓</span>
+    </div>
+  </section>
+
+  <section class="promise" id="promise">
+    <div class="promise-inner">
+      <p class="promise-label">Our Promise</p>
+      <p class="promise-text">
+        无论世界多催促，<em>苔息</em>都为你保留一块可以慢下来的苔藓地。<br /><br />
+        在这里，你不必赶路，也不必假装坚强。<br />
+        不追逐阳光，<em>也能活得很好</em>。
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="f-brand">苔息 Gent Moss</span>
+    <span>像苔藓一样，温柔地覆盖时间。</span>
+  </footer>
+</body>
+</html>
